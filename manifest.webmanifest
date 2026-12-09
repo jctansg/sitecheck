@@ -1,0 +1,18 @@
+{
+  "name": "SiteCheck — Website availability",
+  "short_name": "SiteCheck",
+  "description": "Monitor website availability, response time and status right in your browser. Private, free and no sign-up.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#5b5ce2",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
