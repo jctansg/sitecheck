@@ -1,7 +1,10 @@
 /* i18n.js — SiteCheck translations and helpers. */
-(function(){
-  'use strict';
-  var LANG=(document.documentElement.lang||'en').split('-')[0].toLowerCase();
+const LANG = (function resolveLang() {
+  if (typeof document === 'undefined') return 'en';
+  const code = document.documentElement.dataset.lang;
+  if (code) return String(code).toLowerCase();
+  return ((document.documentElement.lang || 'en').split('-')[0]).toLowerCase();
+})();
   var EN={
   "nav.share": "Share",
   "nav.info": "How checks work",
@@ -1129,5 +1132,16 @@
       themeBtn.setAttribute('aria-label',label); themeBtn.title=label;
     }
   }
-  window.SC_T=t; window.SC_applyStaticI18n=applyStaticI18n;
-})();
+/**
+ * Translate a key for an explicit language, interpolating `{name}` placeholders.
+ * @param {string} lang - dictionary key (e.g. 'zh', 'vn')
+ * @param {string} key
+ * @param {Object<string,string|number>} [vars]
+ * @returns {string}
+ */
+export function translate(lang, key, vars) {
+  var s = (DICT[lang] && DICT[lang][key]) || EN[key] || key;
+  if (vars) s = s.replace(/\{(\w+)\}/g, function (_, k) { return vars[k] != null ? vars[k] : ''; });
+  return s;
+}
+export { t, applyStaticI18n };

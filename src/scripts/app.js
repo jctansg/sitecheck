@@ -1,3 +1,4 @@
+import { t as T } from '../lib/i18n.js';
 /*
  * SiteCheck application logic.
  *
@@ -14,8 +15,6 @@
 
 (function(){
   'use strict';
-  var T=window.SC_T||function(k,v){return k;};
-  if(window.SC_applyStaticI18n) window.SC_applyStaticI18n();
   var KEY_SITES='sitecheck.sites.v1', KEY_THEME='sitecheck.theme', KEY_AUTO='sitecheck.auto.v1';
   var OLD_SITES='pulseboard.sites.v1', OLD_THEME='pulseboard.theme', OLD_AUTO='pulseboard.auto.v1';
   var TIMEOUT_MS=6000;
@@ -701,10 +700,10 @@
     var langFull=langBtn.querySelector('.lang-full');
     var langCode=langBtn.querySelector('.lang-code');
     var langItems=langMenu.querySelectorAll('li');
-    var curFile=location.pathname.split('/').pop()||'index.html';
+    var curLang=document.documentElement.dataset.lang||'en';
     for(var li=0;li<langItems.length;li++){
       var item=langItems[li];
-      var active=item.getAttribute('data-value')===curFile;
+      var active=item.dataset.lang===curLang;
       item.setAttribute('aria-selected',active?'true':'false');
       if(active){
         if(langFull) langFull.textContent=item.getAttribute('data-full');

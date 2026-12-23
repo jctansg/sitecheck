@@ -1,14 +1,14 @@
 /*
  * Service worker — SiteCheck PWA.
  * Same-origin files are network-first with a cache fallback, so the app
- * keeps working offline after the first visit. Cache name: sitecheck-v1.
+ * keeps working offline after the first visit. Cache name: sitecheck-v2.
  */
-const CACHE = 'sitecheck-v1';
+const CACHE = 'sitecheck-v2';
 // Precache every language page plus shared assets so a first visit is enough
 // for the app to boot with no network at all.
 // Each language lives in its own HTML file; all of them must be offline.
-const PAGES = ['index.html','zh.html','hi.html','es.html','fr.html','id.html','pt.html','ru.html','ar.html','ja.html','ko.html','vn.html'];
-const ASSETS = ['./', ...PAGES, 'style.css', 'app.js', 'i18n.js', 'manifest.webmanifest', 'icon.svg'];
+const PAGES = ['zh/','hi/','es/','fr/','id/','pt/','ru/','ar/','ja/','ko/','vi/'];
+const ASSETS = ['./', ...PAGES, 'manifest.webmanifest', 'icon.svg', 'og-image.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
